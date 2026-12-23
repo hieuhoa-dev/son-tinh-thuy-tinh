@@ -1,0 +1,5 @@
+[package]
+name = "sttt-core"
+version = "0.1.0"
+edition = "2021"
+description = "Luật chơi Sơn Tinh - Thủy Tinh: mô phỏng, bot, đóng gói bản tin. Không phụ thuộc thư viện ngoài."

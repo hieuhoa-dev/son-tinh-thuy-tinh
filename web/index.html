@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sơn Tinh Thủy Tinh</title>
+<meta name="claude:search" content="Game hành động theo phe dựa trên truyền thuyết Sơn Tinh – Thủy Tinh, dựng bằng giấy cắt nổi 3D. Người chơi chọn một trong sáu hạng lính, chiếm trống đồng và dắt sính lễ để đẩy mực nước. Multiplayer team battle game, papercraft pop-up book look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b4a75'/%3E%3Cpath d='M0 32 13 6l12 26z' fill='%23b8432b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "papercraft/": "./papercraft/" } }</script>
+</head>
+<body data-mode="load">
+<canvas id="game" aria-label="Sân đấu"></canvas>
+<canvas id="overlay" aria-hidden="true"></canvas>
+
+<section id="load"><h1>Sơn Tinh<br>Thủy Tinh</h1><div class="track"><i id="load-bar"></i></div><p id="load-text" role="status">Đang mở sách…</p></section>
+
+<main id="menu">
+  <header><h1><span>Sơn Tinh</span> <span>Thủy Tinh</span></h1><p>Nước dâng bao nhiêu, núi cao bấy nhiêu.</p></header>
+  <section class="side t0"><h2>Quân Sơn Tinh</h2><p>Giữ làng, lấn nước ra biển</p><div class="units" id="units0" role="radiogroup" aria-label="Quân Sơn Tinh"></div></section>
+  <section class="side t1"><h2>Quân Thủy Tinh</h2><p>Dâng nước tới chân núi Tản</p><div class="units" id="units1" role="radiogroup" aria-label="Quân Thủy Tinh"></div></section>
+  <section id="go">
+    <p class="pick"><b id="picked"></b><span id="picked-desc"></span></p>
+    <div class="row"><label>Tên của bạn<input id="name" maxlength="16" autocomplete="off" placeholder="Lính mới"></label>
+      <label>Số quân<select id="size"><option value="3">3 đấu 3</option><option value="5">5 đấu 5</option><option value="8">8 đấu 8</option></select></label>
+      <label>Máy<select id="difficulty"><option value="0">Dễ</option><option value="1">Vừa</option><option value="2">Khó</option></select></label></div>
+    <div class="row main"><button class="big" id="play-local" type="button">Đánh với máy</button>
+      <div id="online" hidden><button id="play-quick" type="button">Ghép trận nhanh</button><span class="join"><input id="code" maxlength="8" aria-label="Mã phòng" placeholder="Mã phòng"><button id="play-room" type="button">Vào phòng</button></span></div></div>
+    <p id="offline" hidden>Bản này chỉ đánh với máy. Muốn nhiều người cùng chơi, chạy máy chủ Rust kèm theo mã nguồn.</p>
+    <p id="note" role="status"></p>
+    <details><summary>Cách chơi và cài đặt</summary>
+      <ul><li><b>Trống đồng:</b> đứng gần để chiếm. Phe giữ nhiều trống hơn sẽ đẩy được mực nước.</li><li><b>Sính lễ:</b> dắt voi, gà, ngựa về bàn thờ phe mình để đẩy mạnh một nhịp.</li><li><b>Sân nhà:</b> quân núi nhanh trên đất, quân nước nhanh dưới nước.</li><li><b>Phím:</b> WASD di chuyển, chuột trái đánh, chuột phải hoặc E ra chiêu, Space lướt, Tab xem điểm. Chỉ dùng bàn phím: J đánh, K chiêu, L lướt.</li></ul>
+      <label>Hình ảnh<select id="quality"><option value="low">Nhẹ</option><option value="medium">Vừa</option><option value="high">Đẹp nhất</option></select></label></details>
+  </section>
+</main>
+
+<div id="hud">
+  <div id="top"><span class="tally t0"><b id="score0">0</b><small>Lễ <i id="gift0">0</i></small></span>
+    <div id="level"><div id="land"></div><div id="map"></div><div id="drums"></div></div>
+    <span class="tally t1"><b id="score1">0</b><small>Lễ <i id="gift1">0</i></small></span><time id="clock">6:00</time></div>
+  <ul id="feed"></ul>
+  <img id="god" alt="">
+  <div id="banner" role="status"><b id="banner-main"></b><span id="banner-sub"></span></div>
+  <div id="dead" hidden><p>Bạn ngã rồi. Đứng dậy sau <b id="respawn">5</b> giây</p><p>Đổi quân cho lượt sau</p><div id="swap"></div></div>
+  <div id="corner"><button id="btn-board" type="button">Điểm</button><button id="btn-menu" type="button">Tạm dừng</button><small id="room"></small><small id="ping"></small></div>
+  <div id="stick"><div id="stick-base"><i id="stick-knob"></i></div></div>
+  <div id="me"><b id="me-class"></b><div class="track"><i id="hp"></i></div></div>
+  <div id="acts"><button id="btn-dash" type="button">Lướt<kbd>Space</kbd></button><button id="btn-skill" type="button"><span id="skill-name">Chiêu</span><em id="cd-skill"></em><kbd>E</kbd></button><button id="btn-atk" type="button">Đánh<kbd>Chuột</kbd></button></div>
+  <section id="board" hidden><div id="result" hidden><h2 id="result-title"></h2><p id="result-sub"></p></div><div id="tables"></div></section>
+  <section id="pause" hidden><h2>Tạm nghỉ</h2><p id="pause-text"></p><button class="big" id="resume" type="button">Chơi tiếp</button><button id="mute" type="button">Tắt tiếng</button><button id="leave" type="button">Rời trận</button></section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
