@@ -1,8 +1,18 @@
 # Sơn Tinh Thủy Tinh
 
+![Màn chọn phe: ba hạng quân Sơn Tinh bên trái, ba hạng quân Thủy Tinh bên phải](docs/menu.jpg)
+
 Game hành động nhiều người trên trình duyệt. Bạn là một người lính của **Sơn Tinh** hoặc **Thủy Tinh**, đánh nhau trên một cuốn sách giấy nổi: nước tràn tới đâu, làng gập xuống và sóng bật lên tới đó.
 
 Luật chơi, máy (bot) và server viết bằng Rust. Trang web là HTML + three.js, dựng cảnh bằng bộ [papercraft](https://github.com/xikhar/papercraft).
+
+## Hình trong game
+
+| Quân Sơn Tinh | Quân Thủy Tinh |
+|---|---|
+| ![Lính Giáo của Sơn Tinh đánh ở mép nước, quân Thủy Tinh đang dắt voi chín ngà](docs/son-tinh.jpg) | ![Lính Tôm của Thủy Tinh giữ trống đồng phía biển](docs/thuy-tinh.jpg) |
+| **Thần ra oai** | **Trên điện thoại** |
+| ![Sơn Tinh nâng núi hiện lên, đẩy lùi mực nước](docs/than-uy.jpg) | ![Màn hình cảm ứng với cần điều khiển và nút chiêu](docs/dien-thoai.jpg) |
 
 ## Chạy
 

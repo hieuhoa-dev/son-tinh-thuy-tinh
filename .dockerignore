@@ -1,3 +1,4 @@
 target
 .git
 web/game.wasm
+docs
