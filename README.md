@@ -33,7 +33,7 @@ docker build -t son-tinh-thuy-tinh .
 ```
 
 ```bash
-docker run -p 8080:8080 son-tinh-thuy-tinh
+docker run --rm --init -p 8080:8080 son-tinh-thuy-tinh
 ```
 
 Biến môi trường: `PORT` (mặc định 8080), `WEB_DIR` (mặc định `web`). Đưa lên mạng công cộng thì đặt sau một proxy HTTPS có hỗ trợ WebSocket.
