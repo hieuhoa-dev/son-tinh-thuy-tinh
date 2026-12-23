@@ -2,7 +2,8 @@ FROM rust:1-slim AS build
 WORKDIR /app
 RUN rustup target add wasm32-unknown-unknown
 COPY . .
-RUN ./build.sh
+# Git trên Windows có thể đổi build.sh sang CRLF; bỏ ký tự \r trước khi chạy.
+RUN sed -i 's/\r$//' build.sh && bash build.sh
 
 FROM debian:stable-slim
 WORKDIR /app
